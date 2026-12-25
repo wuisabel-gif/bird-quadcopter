@@ -2,9 +2,11 @@
 
 A 3D-printed quadcopter shaped like a scarlet macaw, about 39 cm across the wings. Four 3-inch propellers sit inside guard rings in the wings. It flies with a normal ExpressLRS drone remote.
 
+![Animation of the bird quadcopter flying](docs/bird-quadcopter-flying.gif)
+
 ![The bird quadcopter from four sides](docs/bird-quadcopter.png)
 
-*This picture is from the CAD, not a photo.*
+*These are 3D animation and pictures from the CAD, not photos.*
 
 ## Status
 
