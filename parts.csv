@@ -1,0 +1,24 @@
+part,quantity,note
+"T-Motor F1404 3800KV brushless motor, 1.5 mm shaft",4,Measure the mounting holes before printing the frame
+"Gemfan Hurricane 3016 3-blade propeller, 76.5 mm, 1.5 mm shaft",4,Two clockwise and two counterclockwise
+GEPRC Taker F405 20A ELRS 2.4G 2-4S AIO flight controller,1,25.5 x 25.5 mm holes
+"Lumenier 300 mAh 4S 75C LiPo, XT30",1,"48 x 17 x 24 mm, 34 g"
+M2 x 6 button-head screw,16,Motors. Never longer
+M2 x 8 button-head screw,6,Legs and tail
+M2 x 10 button-head screw,4,Body
+M2 x 12 button-head screw,12,Wings and board
+M2 nylon-insert locknut,4,Board
+Radio controller with ExpressLRS 2.4 GHz,1,"It must say ELRS, to match the receiver built into the board."
+LiPo balance charger for 4S packs,1,"It must go down to 0.3 A or less, for a 300 mAh pack."
+Fire-resistant LiPo charging bag,1,
+Smoke stopper with XT30 plugs,1,Meant to cut the power if there is a short the first time you plug in.
+"XT30 lead, 16 or 18 AWG, 80 mm, and a 35 V low-ESR capacitor",1,Only if they didn't come with the board
+"Nonslip battery strap, 10 to 12 mm wide",1,150 to 200 mm long
+"Foam battery pad, 1 mm thick, sticky on one side",1,About 15 × 45 mm
+Super glue gel,1,
+Medium-strength threadlocker,1,For the motor screws' tips only. It can crack plastic.
+"Rosin-core solder, 0.8 mm, and flux",1,
+USB-C data cable,1,Check the plug on your board.
+"Spare propellers, same size",1,One more set of four. You will break some.
+"PETG filament, dark gray",about 40 g,Frame and legs
+"PLA filament: red, yellow, blue, cream, black",about 101 g in all,"Body, wings, tail and face"
