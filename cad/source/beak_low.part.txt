@@ -1,0 +1,13 @@
+partdown 3
+part "Lower beak" {
+  material "PLA"
+  color "#23262b"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  sketch s0 on xz(98 mm) { s = ellipse(13 mm, 5.6 mm, center: [0, 39 mm]) }
+  sketch s1 on xz(102 mm) { s = ellipse(9.5 mm, 5 mm, center: [0, 37 mm]) }
+  sketch s2 on xz(106 mm) { s = ellipse(4 mm, 2.6 mm, center: [0, 34.5 mm]) }
+  beak = loft([s0, s1, s2])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, -98 mm, 39 mm], z: [0, 1, 0])
+}

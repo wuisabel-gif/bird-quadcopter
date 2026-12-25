@@ -1,0 +1,32 @@
+partdown 3
+part "Yellow feathers" {
+  use wing = part("wing_red.part")
+  material "PLA"
+  color "#f6b91c"
+  made by print(walls: 2, infill: 100)
+  or made by print(walls: 2, infill: 100), material "PETG"
+  param t = 0.6 mm in 0.4..1.2 mm "Feather thickness"
+  param z0 = 23.8 mm "Height of the underside"
+  // One long feather after another, joined where they overlap
+  sketch feather_plan on xy(z0) {
+    f0 = slot(from: [115 mm, -62 mm], to: [149.0 mm, -50.0 mm], width: 20 mm, end_width: 15 mm)
+    f1 = slot(from: [118 mm, -45 mm], to: [153.5 mm, -29.0 mm], width: 20 mm, end_width: 15 mm)
+    f2 = slot(from: [120 mm, -28 mm], to: [154.0 mm, -7.5 mm], width: 20 mm, end_width: 15 mm)
+    f3 = slot(from: [120 mm, -10 mm], to: [150.0 mm, 14.5 mm], width: 20 mm, end_width: 15 mm)
+    f4 = slot(from: [118 mm, 8 mm], to: [143.5 mm, 35.5 mm], width: 20 mm, end_width: 15 mm)
+    f5 = slot(from: [114 mm, 26 mm], to: [134.5 mm, 55.0 mm], width: 20 mm, end_width: 15 mm)
+    f6 = slot(from: [108 mm, 44 mm], to: [123.5 mm, 73.0 mm], width: 20 mm, end_width: 15 mm)
+    f7 = slot(from: [100 mm, 58 mm], to: [110.5 mm, 86.0 mm], width: 20 mm, end_width: 15 mm)
+    f8 = slot(from: [86 mm, 66 mm], to: [94.0 mm, 93.0 mm], width: 20 mm, end_width: 15 mm)
+    f9 = slot(from: [70 mm, 70 mm], to: [76.5 mm, 95.5 mm], width: 20 mm, end_width: 15 mm)
+    f10 = slot(from: [54 mm, 70 mm], to: [59.0 mm, 94.5 mm], width: 20 mm, end_width: 15 mm)
+    f11 = slot(from: [41 mm, 66 mm], to: [43.5 mm, 90.0 mm], width: 20 mm, end_width: 15 mm)
+    root = stroke([118 mm, -68 mm], spline([[122 mm, -28 mm], [122 mm, 15 mm], [118.5 mm, 55 mm], [107 mm, 80 mm], [87 mm, 93 mm], [58 mm, 94 mm], [40 mm, 88 mm]]), width: 7 mm)
+    fan = root + f0 + f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8 + f9 + f10 + f11
+    // why: stays clear of the guard rings and their posts
+    outline = fan - repeat(circle(r: 46.5 mm), at: wing.centers) - rect(40 mm, 300 mm, center: [10 mm, 0])
+  }
+  feathers = extrude(feather_plan, t)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(feathers.end, at: [0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Upper beak" {
+  material "PLA"
+  color "#f3e6c4"
+  made by print(walls: 2, infill: 5)
+  or made by print(walls: 2, infill: 5), material "PETG"
+  // Ovals follow the hook of the beak, from its flat back to the tip
+  frame p1 = place(origin: [0, -106 mm, 50 mm], z: [0, -0.85, -0.5], x: [1, 0, 0])
+  frame p2 = place(origin: [0, -112 mm, 42.5 mm], z: [0, -0.35, -0.94], x: [1, 0, 0])
+  frame p3 = place(origin: [0, -112.6 mm, 33 mm], z: [0, 0.2, -0.98], x: [1, 0, 0])
+  frame p4 = place(origin: [0, -109.5 mm, 25 mm], z: [0, 0.45, -0.89], x: [1, 0, 0])
+  sketch s0 on xz(98 mm) { s = ellipse(25 mm, 20 mm, center: [0, 52 mm]) }
+  sketch s1 on p1 { s = ellipse(21 mm, 18 mm) }
+  sketch s2 on p2 { s = ellipse(14 mm, 14 mm) }
+  sketch s3 on p3 { s = ellipse(8 mm, 8.5 mm) }
+  sketch s4 on p4 { s = ellipse(3 mm, 3.4 mm) }
+  beak = loft([s0, s1, s2, s3, s4])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, -98 mm, 52 mm], z: [0, 1, 0])
+}

@@ -1,0 +1,90 @@
+partdown 3
+part "Frame" {
+  material "PETG"
+  color "#3f4a57"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param plate_t = 2.5 mm in 2..4 mm "Plate thickness"
+  param arm_w = 8 mm in 6..12 mm "Arm width"
+  param arm_h = 7 mm in 5..9 mm "Arm height"
+  param mx = 72 mm in 70..76 mm "Motor to centerline, sideways"
+  param my = 44 mm in 43..48 mm "Motor to centerline, lengthways"
+  let motors = [[mx, my], [-mx, my], [mx, -my], [-mx, -my]]
+  let posts = mirrored([[mx - 42.5 mm, my], [mx + 42.5 mm, my]], across: both)
+  // The middle plate carries the board on top and the battery below
+  sketch plate_plan on xy {
+    outline = polygon([[-13 mm, -57 mm], [13 mm, -57 mm], [17 mm, -49 mm], [18 mm, -40 mm], [18 mm, 45 mm], [16 mm, 54 mm], [13.8 mm, 61 mm], [7 mm, 72 mm], [-7 mm, 72 mm], [-13.8 mm, 61 mm], [-16 mm, 54 mm], [-18 mm, 45 mm], [-18 mm, -40 mm], [-17 mm, -49 mm]], corner: 1.5 mm)
+  }
+  plate = extrude(plate_plan, plate_t)
+  // Two crossbars reach right across the guard rings
+  sketch bar_plan on xy {
+    bar = rect(2 * (mx + 42.5 mm), arm_w, center: [0, my])
+    outline = bar + mirror(bar, across: x)
+  }
+  bars = extrude(bar_plan, plate_t)
+  // A round pad under each motor
+  sketch pad_plan on xy { pads = repeat(circle(d: 20 mm), at: motors) }
+  pads = extrude(pad_plan, 4 mm)
+  // A rib along each arm keeps the motors from shaking
+  // Each slopes down to the pad, so the layers don't peel where it ends
+  sketch rib_front_side on xz(my - 1.6 mm) {
+    inner = polygon([[0, 0], [mx - 5 mm, 0], [mx - 5 mm, 3.9 mm], [mx - 9.8 mm, 4.1 mm], [mx - 19 mm, arm_h], [0, arm_h]])
+    outer = polygon([[mx + 5 mm, 0], [mx + 42.5 mm, 0], [mx + 42.5 mm, arm_h], [mx + 19 mm, arm_h], [mx + 9.8 mm, 4.1 mm], [mx + 5 mm, 3.9 mm]])
+    sides = inner + outer
+    all = sides + mirror(sides, across: y)
+  }
+  rib_front = extrude(rib_front_side, 3.2 mm)
+  sketch rib_rear_side on xz(-my - 1.6 mm) {
+    inner = polygon([[0, 0], [mx - 5 mm, 0], [mx - 5 mm, 3.9 mm], [mx - 9.8 mm, 4.1 mm], [mx - 19 mm, arm_h], [0, arm_h]])
+    outer = polygon([[mx + 5 mm, 0], [mx + 42.5 mm, 0], [mx + 42.5 mm, arm_h], [mx + 19 mm, arm_h], [mx + 9.8 mm, 4.1 mm], [mx + 5 mm, 3.9 mm]])
+    sides = inner + outer
+    all = sides + mirror(sides, across: y)
+  }
+  rib_rear = extrude(rib_rear_side, 3.2 mm)
+  // Two rails stiffen the plate between the arms, right beside the legs
+  sketch rail_plan on xy {
+    rail = rect(3 mm, 2 * my + 6 mm, center: [18.9 mm, 0], corner: 1 mm)
+    rails = rail + mirror(rail, across: y)
+  }
+  rails = extrude(rail_plan, arm_h)
+  // Round seats where the guard rings are screwed on
+  sketch seat_plan on xy { seats = repeat(circle(d: 8 mm), at: posts) }
+  seats = extrude(seat_plan, arm_h)
+  ring_holes = hole(xy(12 mm), at: posts, d: 2.3 mm)
+  // Slots fit motors with M2 holes on a 9 to 13 mm circle
+  sketch slot_plan on xy {
+    one = slot(from: [4.4 mm, 0], to: [6.6 mm, 0], width: 2.3 mm)
+    star = turn(spin(one, count: 4), 45 deg) + circle(d: 5 mm)
+    slots = repeat(star, at: motors)
+  }
+  motor_slots = cut(slot_plan)
+  board_holes = hole(xy(12 mm), at: grid(center: [0, 0], count: [2, 2], step: [25.5 mm, 25.5 mm]), d: 2.4 mm)
+  body_holes = hole(xy(12 mm), at: [[14 mm, -51 mm], [-14 mm, -51 mm], [11 mm, 60 mm], [-11 mm, 60 mm]], d: 2.3 mm)
+  leg_holes = hole(xy(12 mm), at: grid(center: [0, 0], count: [2, 2], step: [30.6 mm, 10 mm]), d: 2.3 mm)
+  tail_holes = hole(xy(12 mm), at: [[0, 59 mm], [0, 67 mm]], d: 2.3 mm)
+  // Strap slots, a way up for the battery lead, and lighter spots
+  sketch window_plan on xy {
+    strap = rect(3 mm, 13 mm, center: [13.5 mm, -26 mm], corner: 1 mm)
+    lead = rect(16 mm, 13 mm, center: [0, 30 mm], corner: 3 mm)
+    air = circle(d: 20 mm)
+    rear = rect(12 mm, 7 mm, center: [0, 51 mm], corner: 2 mm)
+    neck = rect(16 mm, 5 mm, center: [0, -52 mm], corner: 2 mm)
+    front = rect(18 mm, 12 mm, center: [0, -29 mm], corner: 3 mm)
+    all = strap + mirror(strap, across: y) + lead + air + front + rear + neck
+  }
+  windows = cut(window_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame motor_a = place(origin: [mx, my, 4 mm], z: [0, 0, 1])
+  frame motor_b = place(origin: [-mx, my, 4 mm], z: [0, 0, 1])
+  frame motor_c = place(origin: [mx, -my, 4 mm], z: [0, 0, 1])
+  frame motor_d = place(origin: [-mx, -my, 4 mm], z: [0, 0, 1])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame board_seat = place(plate.top, at: [0, 0, 0], x: [1, 0, 0])
+  param battery_y = -29 mm in -30..-14 mm "Battery position, to balance"
+  frame battery_seat = place(origin: [0, battery_y, -1 mm], z: [0, 0, 1])
+  frame ring_screws = axis(ring_holes, at: bars.bottom)
+  frame board_screws = axis(board_holes, at: plate.bottom)
+  frame leg_screws = axis(leg_holes, at: plate.top)
+  frame tail_screws = axis(tail_holes, at: plate.bottom)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

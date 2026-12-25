@@ -1,0 +1,29 @@
+partdown 3
+part "Cheek patch" {
+  material "PLA"
+  color "#f7f1e3"
+  made by print(walls: 2, infill: 100)
+  or made by print(walls: 2, infill: 100), material "PETG"
+  // A thin white patch that follows the side of the head
+  sketch out_0 on xz(58 mm) { s = ellipse(40.8 mm, 58.8 mm, center: [0, 13.5 mm]) }
+  sketch out_1 on xz(66 mm) { s = ellipse(42.8 mm, 60.8 mm, center: [0, 23.5 mm]) }
+  sketch out_2 on xz(74 mm) { s = ellipse(44.8 mm, 56.8 mm, center: [0, 34.5 mm]) }
+  sketch out_3 on xz(82 mm) { s = ellipse(45.4 mm, 49.8 mm, center: [0, 43 mm]) }
+  sketch out_4 on xz(90 mm) { s = ellipse(40.8 mm, 40.8 mm, center: [0, 47.5 mm]) }
+  sketch out_5 on xz(98 mm) { s = ellipse(28.8 mm, 26.8 mm, center: [0, 48.5 mm]) }
+  outer = loft([out_0, out_1, out_2, out_3, out_4, out_5])
+  sketch inn_0 on xz(58 mm) { s = ellipse(39.1 mm, 57.1 mm, center: [0, 13.5 mm]) }
+  sketch inn_1 on xz(66 mm) { s = ellipse(41.1 mm, 59.1 mm, center: [0, 23.5 mm]) }
+  sketch inn_2 on xz(74 mm) { s = ellipse(43.1 mm, 55.1 mm, center: [0, 34.5 mm]) }
+  sketch inn_3 on xz(82 mm) { s = ellipse(43.7 mm, 48.1 mm, center: [0, 43 mm]) }
+  sketch inn_4 on xz(90 mm) { s = ellipse(39.1 mm, 39.1 mm, center: [0, 47.5 mm]) }
+  sketch inn_5 on xz(98 mm) { s = ellipse(27.1 mm, 25.1 mm, center: [0, 48.5 mm]) }
+  inner = cut(loft: [inn_0, inn_1, inn_2, inn_3, inn_4, inn_5])
+  sketch patch_plan on yz { patch = spline([[-96.5 mm, 53 mm], [-94 mm, 41 mm], [-85 mm, 36 mm], [-76 mm, 41 mm], [-74.5 mm, 51 mm], [-79 mm, 59 mm], [-88 mm, 61 mm]]) }
+  patch = cut(patch_plan, outside: true)
+  one_side = cut(below: yz(2 mm))
+  frame eye_spot = place(origin: [20.85 mm, -85 mm, 53 mm], z: [0.943, 0, 0.334])
+  eye_hole = hole(eye_spot, at: [0, 0], d: 4.2 mm, depth: 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [-1, 0, 0])
+}

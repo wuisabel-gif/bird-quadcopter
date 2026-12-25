@@ -1,0 +1,10 @@
+partdown 3
+part "M2 locknut" {
+  material "304 stainless"
+  color "#b9bec6"
+  bought
+  designation "M2 nylon-insert locknut"
+  sketch plan on xy { nut = ngon(6, across: 4 mm) - circle(d: 2 mm) }
+  nut = extrude(plan, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

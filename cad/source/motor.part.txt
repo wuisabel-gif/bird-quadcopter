@@ -1,0 +1,24 @@
+partdown 3
+part "Motor 1404" {
+  mass 9.3 g
+  color "#c9ced6"
+  bought
+  designation "T-Motor F1404 3800KV brushless motor, 4-pack, 1.5 mm shaft, M2 mounting holes"
+  // rough: outside shape only, from the maker's 17.9 x 16.6 mm
+  sketch base_plan on xy { foot = circle(d: 16 mm) }
+  base = extrude(base_plan, 2.2 mm)
+  sketch core_plan on xy(2 mm) { core = circle(d: 13.6 mm) }
+  core = extrude(core_plan, 3 mm)
+  sketch bell_plan on xy(4.2 mm) { bell = circle(d: 17.9 mm) }
+  bell = extrude(bell_plan, 7.3 mm)
+  bell_edge = chamfer(edges(bell.end, bell.sides), 1 mm)
+  sketch spoke_plan on bell.end { gaps = spin(slot(from: [4.6 mm, 0], to: [6 mm, 0], width: 2.6 mm), count: 6) }
+  spokes = cut(spoke_plan, depth: 1.5 mm)
+  sketch shaft_plan on xy(11 mm) { shaft = circle(d: 1.5 mm) }
+  shaft = extrude(shaft_plan, 5.6 mm)
+  screw_holes = hole(base.bottom, at: ring(center: [0, 0], d: 12 mm, count: 4, start: 45 deg), d: 2 mm, depth: 2.4 mm)
+  color bell "#e2a13a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame prop_seat = place(origin: [0, 0, 11.5 mm], z: [0, 0, 1])
+  frame screws = axis(screw_holes, at: base.bottom)
+}

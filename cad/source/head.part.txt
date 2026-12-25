@@ -1,0 +1,40 @@
+partdown 3
+part "Head" {
+  material "PLA"
+  color "#d8322a"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  // Head and breast are one smooth shape, flat at the neck and behind the beak
+  sketch out_0 on xz(58 mm) { s = ellipse(39 mm, 57 mm, center: [0, 13.5 mm]) }
+  sketch out_1 on xz(66 mm) { s = ellipse(41 mm, 59 mm, center: [0, 23.5 mm]) }
+  sketch out_2 on xz(74 mm) { s = ellipse(43 mm, 55 mm, center: [0, 34.5 mm]) }
+  sketch out_3 on xz(82 mm) { s = ellipse(43.6 mm, 48 mm, center: [0, 43 mm]) }
+  sketch out_4 on xz(90 mm) { s = ellipse(39 mm, 39 mm, center: [0, 47.5 mm]) }
+  sketch out_5 on xz(98 mm) { s = ellipse(27 mm, 25 mm, center: [0, 48.5 mm]) }
+  skull = loft([out_0, out_1, out_2, out_3, out_4, out_5])
+  // Hollow from the neck, with a wall 0.85 mm thick
+  sketch inn_0 on xz(58 mm) { s = ellipse(37.3 mm, 55.3 mm, center: [0, 13.5 mm]) }
+  sketch inn_1 on xz(66 mm) { s = ellipse(39.3 mm, 57.3 mm, center: [0, 23.5 mm]) }
+  sketch inn_2 on xz(74 mm) { s = ellipse(41.3 mm, 53.3 mm, center: [0, 34.5 mm]) }
+  sketch inn_3 on xz(82 mm) { s = ellipse(41.9 mm, 46.3 mm, center: [0, 43 mm]) }
+  sketch inn_4 on xz(90 mm) { s = ellipse(37.3 mm, 37.3 mm, center: [0, 47.5 mm]) }
+  sketch inn_5 on xz(97 mm) { s = ellipse(26.3 mm, 22.3 mm, center: [0, 48.5 mm]) }
+  hollow = cut(loft: [inn_0, inn_1, inn_2, inn_3, inn_4, inn_5])
+  // A collar slides inside the back, to line the two up for gluing
+  sketch collar_plan on xz(60 mm) {
+    outer = ellipse(36.6 mm, 54.6 mm, center: [0, 13.5 mm])
+    collar = outer - ellipse(34 mm, 52 mm, center: [0, 13.5 mm]) - rect(60 mm, 60 mm, center: [0, -15 mm])
+  }
+  collar = extrude(collar_plan, 6 mm, down: true)
+  // The collar's foot joins it to the neck
+  sketch foot_plan on xz(61.5 mm) {
+    foot = ellipse(39 mm, 58 mm, center: [0, 14.5 mm]) - ellipse(34 mm, 52 mm, center: [0, 13.5 mm]) - rect(60 mm, 60 mm, center: [0, -15 mm])
+  }
+  foot = extrude(foot_plan, 3.4 mm, down: true)
+  frame eye_spot = place(origin: [21.2 mm, -85 mm, 53 mm], z: [0.943, 0, 0.334])
+  eye_hole = hole(eye_spot, at: [0, 0], d: 4.2 mm, depth: 6 mm)
+  other_eye_hole = mirror(eye_hole, across: yz)
+  frame eye_left = place(origin: [-21.2 mm, -85 mm, 53 mm], z: [-0.943, 0, 0.334])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, -98 mm, 48 mm], z: [0, -1, 0])
+}

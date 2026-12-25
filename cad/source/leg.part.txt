@@ -1,0 +1,27 @@
+partdown 3
+part "Leg" {
+  material "PETG"
+  color "#5b6470"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 100), material "TPU 95A"
+  param stand = 42 mm in 36..60 mm "Leg length"
+  // A flat top screws up against the frame
+  sketch top_plan on xy { top = rect(4.6 mm, 15 mm, center: [15.3 mm, 0], corner: 1 mm) }
+  top = extrude(top_plan, 22 mm, down: true)
+  pilots = hole(top.start, at: [[15.3 mm, 5 mm, 0], [15.3 mm, -5 mm, 0]], d: 1.7 mm, depth: 9 mm)
+  sketch thigh on xy(-22 mm) { s = rect(4.6 mm, 15 mm, center: [15.3 mm, 0], corner: 1 mm) }
+  sketch ankle on xy(2.9 mm - stand) { s = rect(4.6 mm, 6 mm, center: [15.3 mm, 0], corner: 1 mm) }
+  shank = loft([thigh, ankle])
+  // Three toes forward and one back, all clear of the battery's way in
+  sketch toe_plan on xy(-stand) {
+    toe = slot(from: [15.3 mm, 0], to: [22 mm, -29 mm], width: 6 mm, end_width: 4 mm)
+    out_toe = slot(from: [15.3 mm, 0], to: [32 mm, -20 mm], width: 6 mm, end_width: 4 mm)
+    in_toe = slot(from: [15.3 mm, 0], to: [14 mm, -28 mm], width: 6 mm, end_width: 4 mm)
+    back_toe = slot(from: [15.3 mm, 0], to: [17 mm, 26 mm], width: 6 mm, end_width: 4 mm)
+    foot = round(toe + out_toe + in_toe + back_toe, 0.8 mm)
+  }
+  foot = extrude(toe_plan, 3 mm)
+  soft = chamfer(edges(foot.end, foot.sides, convex), 0.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, -stand], z: [0, 0, -1])
+}

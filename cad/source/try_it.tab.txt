@@ -1,0 +1,222 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Take off, fly round the garden and land",
+ "place": "garden",
+ "air": {},
+ "design": {
+  "at": [
+   0,
+   0,
+   "16.5 mm - all.zmin"
+  ]
+ },
+ "joints": {
+  "spin_a": {
+   "sound": "motor"
+  },
+  "spin_b": {
+   "sound": "motor"
+  },
+  "spin_c": {
+   "sound": "motor"
+  },
+  "spin_d": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "pad": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "cylinder": [
+      "460 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ],
+     "color": "#f4f1e8"
+    },
+    {
+     "cylinder": [
+      "380 mm",
+      "15 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7.5 mm"
+     ],
+     "color": "#1f9fd6"
+    },
+    {
+     "cylinder": [
+      "250 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "color": "#f4f1e8"
+    }
+   ],
+   "material": "plywood"
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "10 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "110 mm"
+  ],
+  "span": "900 mm"
+ },
+ "scenes": [
+  {
+   "title": "Garden flight",
+   "duration": "18 s",
+   "expect": [
+    "design on pad",
+    "design stays upright"
+   ],
+   "inputs": [
+    "frame.mx <= 76 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.6 s",
+     "fly": [
+      0,
+      0,
+      "700 mm"
+     ],
+     "spinSpeed": "24800 rpm",
+     "button": "Take off"
+    },
+    {
+     "t": "0.8 s",
+     "for": "1.6 s",
+     "camera": {
+      "at": [
+       0,
+       0,
+       "650 mm"
+      ],
+      "span": "1800 mm",
+      "from": [
+       "24 deg",
+       "8 deg"
+      ]
+     }
+    },
+    {
+     "t": "4 s",
+     "for": "1.6 s",
+     "fly": [
+      "-550 mm",
+      "-200 mm",
+      "950 mm"
+     ],
+     "spinSpeed": "24800 rpm",
+     "button": "Fly a loop round"
+    },
+    {
+     "t": "6 s",
+     "for": "1.6 s",
+     "fly": [
+      0,
+      "-500 mm",
+      "800 mm"
+     ],
+     "spinSpeed": "24800 rpm"
+    },
+    {
+     "t": "8 s",
+     "for": "1.6 s",
+     "fly": [
+      "550 mm",
+      "-200 mm",
+      "950 mm"
+     ],
+     "spinSpeed": "24800 rpm"
+    },
+    {
+     "t": "10 s",
+     "for": "1.6 s",
+     "fly": [
+      0,
+      0,
+      "700 mm"
+     ],
+     "spinSpeed": "24800 rpm"
+    },
+    {
+     "t": "12.5 s",
+     "for": "1.5 s",
+     "fly": [
+      0,
+      0,
+      "250 mm"
+     ],
+     "spinSpeed": "24800 rpm",
+     "button": "Land"
+    },
+    {
+     "t": "13.5 s",
+     "for": "2 s",
+     "camera": {
+      "at": [
+       0,
+       0,
+       "110 mm"
+      ],
+      "span": "900 mm",
+      "from": [
+       "24 deg",
+       "10 deg"
+      ]
+     }
+    },
+    {
+     "t": "14.5 s",
+     "for": "1.5 s",
+     "fly": [
+      0,
+      0,
+      "16 mm - all.zmin - 4 mm"
+     ],
+     "spinSpeed": "24800 rpm"
+    },
+    {
+     "t": "16.3 s",
+     "for": "0.5 s",
+     "fly": [
+      0,
+      0,
+      "16 mm - all.zmin"
+     ],
+     "spinSpeed": 0
+    }
+   ]
+  }
+ ]
+}

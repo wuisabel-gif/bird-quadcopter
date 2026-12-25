@@ -1,0 +1,31 @@
+partdown 3
+part "Wing with prop guards" {
+  use frame = part("frame.part")
+  material "PLA"
+  color "#d8322a"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  param skin = 0.6 mm in 0.4..1.6 mm "Wing thickness"
+  param ring_w = 0.9 mm in 0.8..2 mm "Guard wall"
+  param ring_r = 40.5 mm in 40..42 mm "Guard inside radius"
+  let cx = frame.mx
+  let cy = frame.my
+  let centers = [[cx, cy], [cx, -cy]]
+  // The smooth red front of the wing, with a round opening over each propeller
+  sketch skin_plan on xy(25 mm - skin) {
+    outline = spline([[27 mm, -58 mm], [34 mm, -84 mm], [58 mm, -95 mm], [88 mm, -95 mm], [112 mm, -84 mm], [125 mm, -60 mm], [129 mm, -25 mm], [129 mm, 15 mm], [125 mm, 55 mm], [112 mm, 86 mm], [88 mm, 99 mm], [58 mm, 99 mm], [35 mm, 89 mm], [27 mm, 62 mm], [26.5 mm, 0]])
+    wing = outline - repeat(circle(r: ring_r), at: centers)
+  }
+  wing = extrude(skin_plan, skin)
+  // Guard rings hang below the skin, round the blade tips
+  sketch ring_plan on xy(14 mm) { rings = repeat(circle(r: ring_r + ring_w) - circle(r: ring_r), at: centers) }
+  rings = extrude(ring_plan, 10.6 mm)
+  // Posts stand on the frame's arms
+  let post_at = [[cx - 42.5 mm, cy], [cx + 42.5 mm, cy], [cx - 42.5 mm, -cy], [cx + 42.5 mm, -cy]]
+  sketch post_plan on xy(frame.arm_h) { posts = repeat(circle(d: 5.6 mm), at: post_at) }
+  posts = extrude(post_plan, 24.8 mm - frame.arm_h)
+  // M2 screws cut their own thread in these
+  pilots = hole(posts.start, at: [[cx - 42.5 mm, cy, 0], [cx + 42.5 mm, cy, 0], [cx - 42.5 mm, -cy, 0], [cx + 42.5 mm, -cy, 0]], d: 1.7 mm, depth: 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 25 mm], z: [0, 0, 1])
+}

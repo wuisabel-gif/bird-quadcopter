@@ -1,0 +1,26 @@
+partdown 3
+part "Blue tail feathers" {
+  material "PLA"
+  color "#1f6fd1"
+  made by print(walls: 2, infill: 100)
+  or made by print(walls: 2, infill: 100), material "PETG"
+  param t = 0.6 mm in 0.4..1.2 mm "Feather thickness"
+  let z0 = 2.5 mm
+  sketch fan_plan on xy(z0) {
+    root = rect(11 mm, 30 mm, center: [0, 69 mm], corner: 1 mm)
+    f0 = slot(from: [0 mm, 70 mm], to: [-28 mm, 155 mm], width: 14 mm, end_width: 10 mm)
+    f1 = slot(from: [0 mm, 70 mm], to: [28 mm, 155 mm], width: 14 mm, end_width: 10 mm)
+    f2 = slot(from: [0 mm, 70 mm], to: [-37 mm, 137 mm], width: 14 mm, end_width: 10 mm)
+    f3 = slot(from: [0 mm, 70 mm], to: [37 mm, 137 mm], width: 14 mm, end_width: 10 mm)
+    f4 = slot(from: [0 mm, 70 mm], to: [-43 mm, 118 mm], width: 13 mm, end_width: 9 mm)
+    f5 = slot(from: [0 mm, 70 mm], to: [43 mm, 118 mm], width: 13 mm, end_width: 9 mm)
+    f6 = slot(from: [0 mm, 70 mm], to: [0 mm, 150 mm], width: 16 mm, end_width: 12 mm)
+    // why: the root has to pass out through the end of the body
+    fan = f0 + f1 + f2 + f3 + f4 + f5 + f6 - rect(100 mm, 60 mm, center: [0, 54 mm])
+    outline = root + fan
+  }
+  fan = extrude(fan_plan, t)
+  screw_holes = hole(xy(20 mm), at: [[0, 59 mm], [0, 67 mm]], d: 2.3 mm)
+  frame print_bed = place(origin: [0, 0, z0], z: [0, 0, -1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

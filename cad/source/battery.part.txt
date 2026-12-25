@@ -1,0 +1,10 @@
+partdown 3
+part "Battery" {
+  mass 34 g
+  color "#2a6fb0"
+  bought
+  designation "Lumenier 300 mAh 4S 75C LiPo, XT30, 48 x 17 x 24 mm, 34 g"
+  sketch plan on xy { pack = rect(17 mm, 48 mm, corner: 2 mm) }
+  pack = extrude(plan, 24 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

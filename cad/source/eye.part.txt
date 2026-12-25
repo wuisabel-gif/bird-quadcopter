@@ -1,0 +1,15 @@
+partdown 3
+part "Eye" {
+  material "PLA"
+  color "#16181c"
+  made by print(walls: 2, infill: 100)
+  or made by print(walls: 2, infill: 100), material "PETG"
+  // A domed button on a short peg
+  sketch half on xz { dome = path([0, 0], line([4 mm, 0]), line([4 mm, 0.6 mm]), arc([0, 3 mm], through: [2.7 mm, 2.1 mm])) }
+  dome = revolve(half, axis: y)
+  sketch peg_plan on dome.bottom { peg = circle(d: 3.9 mm) }
+  peg = extrude(peg_plan, 3 mm)
+  // Printed standing on the peg, dome up
+  frame print_bed = place(origin: [0, 0, -3 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

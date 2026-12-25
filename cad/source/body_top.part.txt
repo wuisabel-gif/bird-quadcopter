@@ -1,0 +1,49 @@
+partdown 3
+part "Back" {
+  use frame = part("frame.part")
+  material "PLA"
+  color "#d8322a"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  // The body is one smooth egg, drawn as ovals from neck to tail
+  sketch out_0 on xz(58 mm) { s = ellipse(39 mm, 57 mm, center: [0, 13.5 mm]) }
+  sketch out_1 on xz(40 mm) { s = ellipse(49 mm, 69 mm, center: [0, 10.5 mm]) }
+  sketch out_2 on xz(10 mm) { s = ellipse(52 mm, 73 mm, center: [0, 9.5 mm]) }
+  sketch out_3 on xz(-20 mm) { s = ellipse(51 mm, 69 mm, center: [0, 8.5 mm]) }
+  sketch out_4 on xz(-50 mm) { s = ellipse(44 mm, 53 mm, center: [0, 8.5 mm]) }
+  sketch out_5 on xz(-72 mm) { s = ellipse(28 mm, 29 mm, center: [0, 9.5 mm]) }
+  sketch out_6 on xz(-82 mm) { s = ellipse(18 mm, 22 mm, center: [0, 7 mm]) }
+  egg = loft([out_0, out_1, out_2, out_3, out_4, out_5, out_6])
+  // Hollow, with a wall 0.85 mm thick
+  sketch inn_0 on xz(58 mm) { s = ellipse(37.3 mm, 55.3 mm, center: [0, 13.5 mm]) }
+  sketch inn_1 on xz(40 mm) { s = ellipse(47.3 mm, 67.3 mm, center: [0, 10.5 mm]) }
+  sketch inn_2 on xz(10 mm) { s = ellipse(50.3 mm, 71.3 mm, center: [0, 9.5 mm]) }
+  sketch inn_3 on xz(-20 mm) { s = ellipse(49 mm, 67 mm, center: [0, 8.5 mm]) }
+  sketch inn_4 on xz(-50 mm) { s = ellipse(42 mm, 51 mm, center: [0, 8.5 mm]) }
+  sketch inn_5 on xz(-72 mm) { s = ellipse(26 mm, 27 mm, center: [0, 9.5 mm]) }
+  sketch inn_6 on xz(-82 mm) { s = ellipse(16 mm, 20 mm, center: [0, 7 mm]) }
+  hollow = cut(loft: [inn_0, inn_1, inn_2, inn_3, inn_4, inn_5, inn_6])
+  half = cut(below: xy)
+  // Bosses for the four screws that hold back, frame and belly together
+  sketch boss_plan on xy(frame.plate_t) {
+    front = rect(12 mm, 12 mm, center: [16.8 mm, -52 mm])
+    rear = polygon([[17 mm, 44 mm], [8 mm, 56 mm], [8 mm, 64 mm], [17 mm, 64 mm]])
+    all = front + mirror(front, across: y) + rear + mirror(rear, across: y)
+  }
+  bosses = extrude(boss_plan, 9 mm)
+  sketch trim_0 on xz(58 mm) { s = ellipse(39 mm, 57 mm, center: [0, 13.5 mm]) }
+  sketch trim_1 on xz(40 mm) { s = ellipse(49 mm, 69 mm, center: [0, 10.5 mm]) }
+  sketch trim_2 on xz(10 mm) { s = ellipse(52 mm, 73 mm, center: [0, 9.5 mm]) }
+  sketch trim_3 on xz(-20 mm) { s = ellipse(51 mm, 69 mm, center: [0, 8.5 mm]) }
+  sketch trim_4 on xz(-50 mm) { s = ellipse(44 mm, 53 mm, center: [0, 8.5 mm]) }
+  sketch trim_5 on xz(-72 mm) { s = ellipse(28 mm, 29 mm, center: [0, 9.5 mm]) }
+  sketch trim_6 on xz(-82 mm) { s = ellipse(18 mm, 22 mm, center: [0, 7 mm]) }
+  trimmed = cut(loft: [trim_0, trim_1, trim_2, trim_3, trim_4, trim_5, trim_6], outside: true)
+  boss_pilots = hole(bosses.start, at: [[14 mm, -51 mm, 0], [-14 mm, -51 mm, 0], [11 mm, 60 mm, 0], [-11 mm, 60 mm, 0]], d: 1.7 mm, depth: 7 mm)
+  // Openings for the arms and the motor wires
+  sketch notch_plan on yz { notch = rect(9.6 mm, 22 mm, center: [frame.my, 0], corner: 3 mm)
+    both = notch + mirror(notch, across: y) }
+  notches = cut(notch_plan)
+  frame print_bed = place(origin: [0, -58 mm, 0], z: [0, -1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

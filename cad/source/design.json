@@ -1,0 +1,6 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-25T08:59:26Z"},"title":"Macaw quadcopter","units":"metric","couldInjure":true,"risks":["injury"],"suggest":[
+ {"title":"Try it","about":"Fly the macaw round a sunny garden"},
+ {"title":"Build it","about":"Print it, buy the motors, wire it up"},
+ {"title":"Test arm","about":"Does an arm survive a hard landing?"},
+ {"title":"Estimate flight","about":"Estimate weight, thrust and minutes"},
+ {"title":"Check balance","about":"Estimate where to put the battery"}],"safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-25T09:30:57.700Z"}}

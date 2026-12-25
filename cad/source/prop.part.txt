@@ -1,0 +1,21 @@
+partdown 3
+part "Propeller, 3 inch" {
+  mass 1.2 g
+  color "#8fd3e8"
+  bought
+  designation "Gemfan Hurricane 3016 3-blade propeller, 76.5 mm, 1.5 mm shaft, 2 clockwise and 2 counterclockwise"
+  param d = 76.5 mm "Diameter"
+  // rough: a plain twisted blade, sized from the maker's 76.49 mm and 5.5 mm hub
+  sketch hub_plan on xy { hub = circle(d: 11 mm) }
+  hub = extrude(hub_plan, 5.5 mm)
+  let foil = formula(c, is: ellipse(c, c * 0.13))
+  sketch root on yz(4.5 mm) { s = move(turn(foil(8 mm), 28 deg), by: [0, 2.5 mm]) }
+  sketch middle on yz(16 mm) { s = move(turn(foil(11 mm), 20 deg), by: [0, 2.5 mm]) }
+  sketch outer on yz(30 mm) { s = move(turn(foil(9 mm), 13 deg), by: [0, 2.5 mm]) }
+  sketch tip on yz(d / 2 - 0.2 mm) { s = move(turn(foil(4.5 mm), 9 deg), by: [0, 2.5 mm]) }
+  blade = loft([root, middle, outer, tip])
+  blades = spin(blade, count: 3, about: z)
+  bore = hole(hub.end, at: [0, 0], d: 1.5 mm)
+  hub_edge = fillet(edges(hub.end, hub.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

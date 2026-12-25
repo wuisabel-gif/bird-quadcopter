@@ -1,0 +1,847 @@
+{
+ "title": "Build it",
+ "about": "Print it, wire it and fly it",
+ "show": "build",
+ "format": "4.156",
+ "buy": [
+  {
+   "name": "{material} filament, dark gray",
+   "parts": [
+    "frame.part",
+    "leg.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Tougher than PLA, which can snap in a hard landing.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, red",
+   "parts": [
+    "wing_red.part",
+    "body_top.part",
+    "belly.part",
+    "head.part",
+    "tail_red.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, yellow",
+   "parts": [
+    "feathers_yellow.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, blue",
+   "parts": [
+    "feathers_blue.part",
+    "tail_blue.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, cream or white",
+   "parts": [
+    "beak_top.part",
+    "cheek.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, black",
+   "parts": [
+    "beak_low.part",
+    "eye.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Or print them in any color and use a marker.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "Radio controller with ExpressLRS 2.4 GHz",
+   "count": 1,
+   "note": "It must say ELRS, to match the receiver built into the board."
+  },
+  {
+   "name": "LiPo balance charger for 4S packs",
+   "count": 1,
+   "note": "It must go down to 0.3 A or less, for a 300 mAh pack."
+  },
+  {
+   "name": "Fire-resistant LiPo charging bag",
+   "count": 1
+  },
+  {
+   "name": "Smoke stopper with XT30 plugs",
+   "count": 1,
+   "note": "Meant to cut the power if there is a short the first time you plug in."
+  },
+  {
+   "name": "XT30 lead, 16 or 18 AWG, 80 mm, and a 35 V low-ESR capacitor",
+   "count": 1,
+   "note": "Only if they didn't come with the board"
+  },
+  {
+   "name": "Nonslip battery strap, 10 to 12 mm wide",
+   "count": 1,
+   "note": "150 to 200 mm long"
+  },
+  {
+   "name": "Foam battery pad, 1 mm thick, sticky on one side",
+   "count": 1,
+   "note": "About 15 × 45 mm"
+  },
+  {
+   "name": "Super glue gel",
+   "count": 1
+  },
+  {
+   "name": "Medium-strength threadlocker",
+   "count": 1,
+   "note": "For the motor screws' tips only. It can crack plastic."
+  },
+  {
+   "name": "Rosin-core solder, 0.8 mm, and flux",
+   "count": 1
+  },
+  {
+   "name": "USB-C data cable",
+   "count": 1,
+   "note": "Check the plug on your board."
+  },
+  {
+   "name": "Spare propellers, same size",
+   "count": 1,
+   "note": "One more set of four. You will break some."
+  }
+ ],
+ "tools": [
+  "1.3 mm hex driver, 50 mm or longer",
+  "Small pliers or 4 mm nut driver",
+  "Soldering iron",
+  "Multimeter",
+  "Wire cutters",
+  "Craft knife",
+  "Calipers",
+  "Kitchen scale, 1 g steps",
+  "Computer",
+  "Safety glasses"
+ ],
+ "inputs": [
+  "frame.plate_t = 2.5 mm",
+  "frame.arm_h = 7 mm",
+  "frame.mx = 72 mm",
+  "frame.my = 44 mm",
+  "-30 mm <= frame.battery_y <= -14 mm",
+  "leg.stand = 42 mm",
+  "ring_screws.length = 12 mm",
+  "board_screws.length = 12 mm",
+  "leg_screws.length = 8 mm",
+  "tail_screws.length = 8 mm",
+  "body_screw_0.length = 10 mm",
+  "motor_screws_a.length = 6 mm"
+ ],
+ "before": [
+  {
+   "title": "Check your motors and board",
+   "note": "Do this before you print the frame.\nThe four holes under each motor should sit on a circle 9 to 13 mm across.\nThe board's holes should be 25.5 mm apart.\nIf yours differ, ask to have the frame changed first.",
+   "do": {
+    "tool": "calipers",
+    "scrap": [
+     "31.5 mm",
+     "31.5 mm",
+     "1.6 mm",
+     "#1d5c3a"
+    ],
+    "on": "left + right"
+   }
+  },
+  {
+   "title": "Practice in a simulator",
+   "note": "This flies like a racing drone, not a camera drone. Even with self-leveling on, it drifts and won't hold its height by itself.\nPlug your radio controller into a computer and use a drone simulator until you can hover and land every time.",
+   "do": {
+    "tool": "laptop",
+    "scrap": [
+     "31.5 mm",
+     "31.5 mm",
+     "1.6 mm",
+     "#1d5c3a"
+    ],
+    "on": "all"
+   }
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "frame.part",
+    "leg.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the frame and legs",
+     "do": "printer_3d",
+     "note": "These take the knocks, so keep their walls and infill as set in the print file.\nCheck that an M2 screw drops through every hole in the frame, and clear any that are tight."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "body_top.part",
+    "belly.part",
+    "head.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the body and head",
+     "do": "printer_3d",
+     "note": "The back and belly stand on their necks, and the head on its face, as laid out in the print file. The walls are under 1 mm thick, so peel off any supports gently."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue the feathers under each wing",
+   "note": "Lay a wing on its smooth top, with the guard rings pointing up.\nGlue the yellow feathers to the red wing, then the blue ones to the yellow.\nKeep glue out of the rings and off the posts. Press flat until it grips.",
+   "moves": [
+    {
+     "on": "wing_right",
+     "up": "-z"
+    },
+    {
+     "add": "yellow_right",
+     "on": "wing_right",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "blue_right",
+     "on": "yellow_right",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "on": "wing_left",
+     "up": "-z"
+    },
+    {
+     "add": "yellow_left",
+     "on": "wing_left",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "blue_left",
+     "on": "yellow_left",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue on the face",
+   "note": "Glue the white cheek patches on first, lining up their eye holes.\nPush the eyes' pegs through them into the head.\nThen glue on the lower beak and the hooked upper beak.",
+   "moves": [
+    {
+     "add": "cheek_right",
+     "on": "head",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "cheek_left",
+     "on": "head",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "eye_right"
+     ],
+     "on": "head",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "eye_left"
+     ],
+     "on": "head",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "beak_low",
+     "on": "head",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "beak_top",
+     "on": "head",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the head to the back",
+   "note": "Slide the head's collar inside the front of the red back, and glue it.\nThe belly stays separate, so that you can open the bird later.",
+   "moves": [
+    {
+     "add": "back",
+     "on": "head",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the motors to the frame",
+   "note": "Point each motor's wires at the middle of the frame.\nPut a tiny dab of threadlocker on the tips of the M2 × 6 screws. Keep it off the plastic.\nDrive them in from below. Never use longer ones, since they could cut into the motor's windings.",
+   "moves": [
+    {
+     "add": [
+      "motor_a",
+      "motor_b",
+      "motor_c",
+      "motor_d"
+     ],
+     "on": "frame",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "motor_screws_a",
+      "motor_screws_b",
+      "motor_screws_c",
+      "motor_screws_d"
+     ],
+     "on": "frame",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the tail",
+   "note": "The tail goes at the end where the plate narrows most.\nLay the blue feathers on the plate, then the long red ones on top.\nDrive two M2 × 8 screws up from below. They cut their own thread, so stop when they're snug.",
+   "moves": [
+    {
+     "add": "tail_blue",
+     "on": "frame",
+     "from": "+z"
+    },
+    {
+     "add": "tail_red",
+     "on": "tail_blue",
+     "from": "+z"
+    },
+    {
+     "add": "tail_screws",
+     "on": "frame",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Set the board's screws and strap",
+   "note": "The belly will cover these, so do them now.\nPush four M2 × 12 screws up through the plate's middle holes. Hold their heads with thin tape.\nThread the battery strap through the two slots, so that its loop hangs below.",
+   "moves": [
+    {
+     "add": "board_screws",
+     "on": "frame",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the belly and legs",
+   "note": "Hold the belly under the plate, and pull the strap out through its opening.\nPass each leg up through the opening, toes toward the head and splayed outward.\nDrive two M2 × 8 screws down through the plate into each leg. The legs now keep the belly from falling off.",
+   "moves": [
+    {
+     "add": "belly",
+     "on": "frame",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "leg_right",
+      "leg_left"
+     ],
+     "on": "frame",
+     "from": "-z"
+    },
+    {
+     "add": "leg_screws",
+     "on": "frame",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the flight controller",
+   "note": "Press the rubber grommets into the board's corners.\nLower it onto the four screws with its arrow toward the head.\nAdd the locknuts until they just touch the rubber. Squashed rubber lets motor shake through.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "frame",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "nut_0",
+      "nut_1",
+      "nut_2",
+      "nut_3"
+     ],
+     "on": "board",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Solder the motor wires",
+   "note": "Lay the wires along the arms and trim them, leaving a little slack.\nHold the bird with its tail toward you and match the numbers on the board: 1 rear right, 2 front right, 3 rear left, 4 front left.\nEach motor's three wires can go in any order. You set the direction later.\nTape them to the arms, well below the propellers.",
+   "wires": [
+    {
+     "color": [
+      "#23262b",
+      "#23262b",
+      "#23262b"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "motor_a",
+       "-7.8 mm",
+       "-3 mm",
+       "1.5 mm"
+      ],
+      [
+       "motor_a",
+       "-6.8 mm",
+       "-5 mm",
+       "1.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "50 mm",
+       "41 mm",
+       "9.5 mm"
+      ],
+      [
+       "25 mm",
+       "42 mm",
+       "9.5 mm"
+      ],
+      [
+       "19 mm",
+       "20 mm",
+       "9 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       "14.5 mm",
+       "5.5 mm",
+       "1.6 mm"
+      ],
+      [
+       "board",
+       "14.5 mm",
+       "9.5 mm",
+       "1.6 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#23262b",
+      "#23262b",
+      "#23262b"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "motor_b",
+       "7.8 mm",
+       "-3 mm",
+       "1.5 mm"
+      ],
+      [
+       "motor_b",
+       "6.8 mm",
+       "-5 mm",
+       "1.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-50 mm",
+       "41 mm",
+       "9.5 mm"
+      ],
+      [
+       "-25 mm",
+       "42 mm",
+       "9.5 mm"
+      ],
+      [
+       "-19 mm",
+       "20 mm",
+       "9 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       "-14.5 mm",
+       "5.5 mm",
+       "1.6 mm"
+      ],
+      [
+       "board",
+       "-14.5 mm",
+       "9.5 mm",
+       "1.6 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#23262b",
+      "#23262b",
+      "#23262b"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "motor_c",
+       "-7.8 mm",
+       "3 mm",
+       "1.5 mm"
+      ],
+      [
+       "motor_c",
+       "-6.8 mm",
+       "5 mm",
+       "1.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "50 mm",
+       "-41 mm",
+       "9.5 mm"
+      ],
+      [
+       "25 mm",
+       "-42 mm",
+       "9.5 mm"
+      ],
+      [
+       "19 mm",
+       "-20 mm",
+       "9 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       "14.5 mm",
+       "-5.5 mm",
+       "1.6 mm"
+      ],
+      [
+       "board",
+       "14.5 mm",
+       "-9.5 mm",
+       "1.6 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#23262b",
+      "#23262b",
+      "#23262b"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "motor_d",
+       "7.8 mm",
+       "3 mm",
+       "1.5 mm"
+      ],
+      [
+       "motor_d",
+       "6.8 mm",
+       "5 mm",
+       "1.5 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-50 mm",
+       "-41 mm",
+       "9.5 mm"
+      ],
+      [
+       "-25 mm",
+       "-42 mm",
+       "9.5 mm"
+      ],
+      [
+       "-19 mm",
+       "-20 mm",
+       "9 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       "-14.5 mm",
+       "-5.5 mm",
+       "1.6 mm"
+      ],
+      [
+       "board",
+       "-14.5 mm",
+       "-9.5 mm",
+       "1.6 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solder the battery lead",
+   "note": "Red goes to the board's plus pad and black to minus. Check twice, since swapping them destroys the board.\nSolder the capacitor across the same pads, its striped side to minus. Cover its bare legs with heat-shrink, and tape it down clear of the steel screws.\nFeed the plug down through the rear opening, so that it hangs under the belly.\nIf the board has an antenna wire, keep it away from the motor wires.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.8 mm",
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "board",
+       "3 mm",
+       "14.5 mm",
+       "1.6 mm"
+      ],
+      [
+       "board",
+       "-3 mm",
+       "14.5 mm",
+       "1.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "2 mm",
+       "25 mm",
+       "-22 mm"
+      ],
+      [
+       "-2 mm",
+       "25 mm",
+       "-22 mm"
+      ]
+     ],
+     "via": [
+      [
+       0,
+       "30 mm",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Power it up for the first time",
+   "note": "No propellers yet.\nSet the charger to LiPo, 4S, balance charge, 0.3 A. Connect both the main plug and the small balance plug.\nCharge in the bag on a hard surface, away from anything that burns. Never leave it alone.\nWith a multimeter, check that the plug's plus and minus aren't joined.\nPlug in through the smoke stopper. If it trips, unplug and look for a solder bridge.\nFeel the board. If it gets hot, unplug it.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Set up the board",
+   "note": "Still no propellers. Unplug the battery and connect USB.\nOpen Betaflight Configurator. Tilt the bird, and check that the picture tilts the same way. Lay it level and calibrate it.\nBind your radio controller, as its ExpressLRS guide says. In the Receiver tab, check that each stick moves the right bar the right way, and that throttle down reads lowest.\nIn the Modes tab, put arming on AUX1. Turn on Angle mode over its whole range, and check that it shows as active. It is meant to level the bird when you let go of the sticks.\nSet failsafe to Drop.\nIn the command line, enter set motor_output_limit = 50, then save. Full power would draw more than this battery is rated for. Do it in every PID profile, and check it with get motor_output_limit. Check again after any reset or update.",
+   "do": {
+    "tool": "laptop",
+    "on": "board"
+   }
+  },
+  {
+   "title": "Check which way the motors spin",
+   "note": "Still no propellers. Plug in the battery and use Betaflight's motor tab at the lowest speed.\nSeen from above, with the tail toward you:\n1 rear right and 4 front left turn clockwise.\n2 front right and 3 rear left turn counterclockwise.\nReverse any that are wrong in the motor direction tool. Then unplug the battery.",
+   "show": [
+    "motor_a",
+    "motor_b",
+    "motor_c",
+    "motor_d"
+   ]
+  },
+  {
+   "title": "Test the lost-signal stop",
+   "note": "Still no propellers. Unplug USB, since the motors can't arm while it's connected.\nTape the bird down by its frame. Controller on, throttle down, arm switch off, then plug in the battery.\nArm, raise the throttle slightly, then turn the controller off.\nThe motors should stop within about 1 to 3 seconds. If they don't, unplug the battery, and don't fly until they do.",
+   "show": [
+    "motor_a",
+    "motor_b",
+    "motor_c",
+    "motor_d"
+   ]
+  },
+  {
+   "title": "Screw on the wings",
+   "note": "Lower each wing so that its posts stand on the round seats on the arms.\nDrive M2 × 12 screws up from below, four to a wing.\nSpin each motor by hand and check that no wire touches it.",
+   "moves": [
+    {
+     "add": [
+      "wing_right",
+      "wing_left"
+     ],
+     "on": "frame",
+     "from": "+z"
+    },
+    {
+     "add": "ring_screws",
+     "on": "frame",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Close the body",
+   "note": "Tuck the wires in, and lower the back with its head between the wings.\nReach up the four deep holes in the belly with a long driver, and drive in the M2 × 10 screws.\nStop when they're snug. To reach the board again, take out just these four.",
+   "moves": [
+    {
+     "add": "back",
+     "on": "frame",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "body_screw_0",
+      "body_screw_1",
+      "body_screw_2",
+      "body_screw_3"
+     ],
+     "on": "belly",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Push on the propellers",
+   "note": "Battery unplugged. There are two kinds, and each has its direction marked.\nClockwise ones go on 1 rear right and 4 front left. The others go on 2 front right and 3 rear left.\nHold the arm from below, and press each one straight down with its lettering up. It should be a tight push on the 1.5 mm shaft. If your motors have two small holes beside the shaft, add the screws they came with.\nSpin each by hand. It must not touch its guard ring.",
+   "moves": [
+    {
+     "add": [
+      "prop_b",
+      "prop_c"
+     ],
+     "on": "frame",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "prop_a",
+      "prop_d"
+     ],
+     "on": "frame",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Strap in the battery and balance it",
+   "note": "Stick the foam pad under the plate. Turn the battery on its edge. Pass it up through the belly, just ahead of the legs, against the pad, and pull the strap tight. Leave it unplugged.\nLift the bird on two fingertips, one under each wing, halfway between the front and rear propellers.\nIf the head drops, slide the battery back. If the tail drops, move wires forward, since the battery is already near its front limit.\nWeigh it. It should be near {all.mass as mass}, plus wires and glue. Many countries ask you to register from 250 g, and some want a test or ID below that. This one could pass 250 g.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "frame",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Try a first hover",
+   "note": "Check your country's drone rules first.\nChoose short grass and no wind. Keep people and pets at least 10 m away on every flight, including when you film. Wear safety glasses. The guards are open above and below, so they won't stop fingers or hair.\nController on, throttle down, arm switch off. Then plug in the battery, set the bird down, and step well back before you arm.\nHover at knee height for ten seconds, land and disarm. If it tips over or shakes, disarm at once and recheck the motors and propellers.\nDisarm before you walk up to it.",
+   "show": [
+    "frame"
+   ]
+  },
+  {
+   "title": "Look after it",
+   "note": "Unplug the battery before you touch the bird. Take the propellers off whenever you connect it to a computer.\nSet a 2-minute timer for the first flights, and land when it rings. If the pack then reads under 14 V, fly for less.\nFeel the motors after each early flight. If any is too hot to hold, stop and find out why.\nCheck the screws, and replace any cracked propeller or arm.\nNever charge or fly a pack that is puffy or dented. After a hard crash, unplug it and watch it outside, away from anything that burns.",
+   "show": [
+    "battery"
+   ]
+  }
+ ]
+}

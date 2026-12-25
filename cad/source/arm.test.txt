@@ -1,0 +1,83 @@
+{
+ "title": "Test arm",
+ "format": "4.156",
+ "target": 2,
+ "body": "frame",
+ "inputs": [
+  "30 * (motor_a.mass + prop_a.mass + (wing_right.mass + yellow_right.mass + blue_right.mass) / 2) * gravity",
+  "frame.mx",
+  "frame.my",
+  "leg.stand"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1x1vh6s2166136261;axis=z;parts=2am5m,1,1 2exv5,4,4 7uqs8,2,0 80d89,2,0 8xzi1,2,0 czyni,38,38 gzcab,4,0 lz916,1,1 ow00m,2,2 qb1be,1,1 qusya,1,1 stak5,1,1 taybg,1,0 uqfkk,1,1 v3fcz,4,0 vokgt,2,2 w9kdb,1,0 wrxop,2,0 y7b6r,1,1;2am5m:contact=-118.4,118.5,-21.5,21.5 -57,72,54,72 0,7,3.1,7;2exv5:contact=-118.4,118.5,-80.9,-80.9,63.1,63.1,-63.1,-63.1,80.9,80.9 -57,72,-52.9,-52.9,35.1,35.1,-35.1,-35.1,52.9,52.9 0,7,4,4,4,4,7,7,7,7;czyni:contact=-118.4,118.5,-116.3,-1.8,1.8,116.3 -57,72,-52.8,2,5.6,68.8 0,7,0,0,6.2,7;lz916:contact=-118.4,118.5,-25.1,25.1 -57,72,-57,72 0,7,0,0;ow00m:contact=-118.4,118.5,-34,12,-12,34 -57,72,-31,-31,28,28 0,7,0,0,0,0;qb1be:contact=-118.4,118.5,-21.9,21.9 -57,72,-57,-54 0,7,0,7;qusya:contact=-118.4,118.5,-15.8,16.5 -57,72,-15.8,15.8 0,7,2.5,7;stak5:contact=-118.4,118.5,-8.5,8.5 -57,72,-53,-5 0,7,0,0;uqfkk:contact=-118.4,118.5,-26,26 -57,72,-57,72 0,7,0,7;vokgt:contact=-118.4,118.5,-118.4,26.3,-26.3,118.5 -57,72,-57,-57,72,72 0,7,7,7,7,7;y7b6r:contact=-118.4,118.5,-47.5,47.5 -57,72,54,72 0,7,2.5,3.1;uqfkk:material=PLA;lz916:material=PLA;ow00m:material=PETG;czyni:material=304 stainless;30 * (motor_a.mass + prop_a.mass + (wing_right.mass + yellow_right.mass + blue_right.mass) / 2) * gravity @ motor_a.mass:g1:9.3 prop_a.mass:g1:1.2 wing_right.mass:g1:13.41509 yellow_right.mass:g1:4.505855 blue_right.mass:g1:9.545224 @ ((30*(motor_a.mass+prop_a.mass+(wing_right.mass+yellow_right.mass+blue_right.mass)/2)*9806.65)/1000000)=7.129361;frame.mx @ frame.mx:mm1:72 @ frame.mx=72;frame.my @ frame.my:mm1:44 @ frame.my=44;leg.stand @ leg.stand:mm1:42 @ leg.stand=42;2exv5:layout=1280,84.4,0,0,12.3,236.9,129,7;v3fcz:layout=16100,87.3,2.2,0.5,18.3,236.9,129,7;vokgt:layout=40600,77.8,0,2,16,236.9,129,7;wrxop:layout=45700,96.2,0,15.5,24.1,236.9,129,7;80d89:layout=64900,112.8,0,27.2,22.7,236.9,129,7;ow00m:layout=4960,23,0,-1.5,-21,236.9,129,7;czyni:layout=1360,66.9,0,3.8,2.9,236.9,129,7;making=10jlmg1;weighed=15pcmt7,1o5yncp cq360j,1o5yncp 1xyt4gv,1se9rht 1b54onn,1se9rht mtj5dr,1se9rht;#=d7e010",
+  "touches": "0=1;0:uqfkk=1;0:lz916=1;0:ow00m=1;0:czyni=0.73;1=1;1:uqfkk=1;1:lz916=1;1:ow00m=1;1:czyni=0.72;2=1;2:2exv5=1;2:czyni=0.47;3=1;3:2exv5=1;3:czyni=0.47;4=1;4:2exv5=1;4:czyni=0.49;5=1;5:2exv5=1;5:czyni=0.47",
+  "strength": "formed=",
+  "answer": "source=d1x1vh6s2166136261;axis=z;solid=301260547;strength=854874393;up=[0,0,1];asked=711603944;seconds=32",
+  "edges": "kkgtmx=x 13~17.6 -118.5~118.5 middle max0:16.45 min0:14.15,y -7.5~7.5 -57~72 middle max0:-3.85 min1:3.85|leg_holes hole [0,0,-1] from [14.15,-6.15,0] to [16.45,-3.85,2.5] 0t7z-em1k-314-jpr3-mn7x-@9shs|leg_holes hole [0,0,-1] from [14.15,3.85,0] to [16.45,6.15,2.5] 0t7z-seke-314-gzeo-rd6o-@5h9a;qjgkyh=x -17.6~-13 -118.5~118.5 middle min0:-16.45 max0:-14.15,y -7.5~7.5 -57~72 middle max0:-3.85 min1:3.85|leg_holes hole [0,0,-1] from [-16.45,-6.15,0] to [-14.15,-3.85,2.5] 0t7z-lbb2-314-rd6o-gzeo-@5x5j|leg_holes hole [0,0,-1] from [-16.45,3.85,0] to [-14.15,6.15,2.5] 0t7z-bkrc-314-mn7x-jpr3-@hb11"
+ },
+ "partBox": [
+  [-118.5,-57,0],
+  [118.5,72,7]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Leg tops",
+   "faces": [
+    "seats flat [0,0,-1] from [-118.5,-57,0] to [118.5,72,0] 0t7z-lpm3-24-@cva5"
+   ],
+   "between": {
+    "x": ["13 mm","17.6 mm"],
+    "y": ["-7.5 mm","7.5 mm"]
+   }
+  },
+  {
+   "name": "Leg tops, left",
+   "faces": [
+    "seats flat [0,0,-1] from [-118.5,-57,0] to [118.5,72,0] 0t7z-lpm3-24-@cva5"
+   ],
+   "between": {
+    "x": ["-17.6 mm","-13 mm"],
+    "y": ["-7.5 mm","7.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motor rear right",
+   "faces": [
+    "pads flat [0,0,1] from [62.13,34,4] to [81.87,54,4] 0t7z-seke-61-4ojf-bi81-@jwfw"
+   ],
+   "force": [0,0,"-7.2 N"],
+   "supports": false
+  },
+  {
+   "name": "Motor rear left",
+   "faces": [
+    "pads flat [0,0,1] from [-81.87,34,4] to [-62.13,54,4] 0t7z-bkrc-61-wedo-90xo-@jwfw"
+   ],
+   "force": [0,0,"-7.2 N"],
+   "supports": false
+  },
+  {
+   "name": "Motor front right",
+   "faces": [
+    "pads flat [0,0,1] from [62.13,-54,4] to [81.87,-34,4] 0t7z-em1k-61-90xo-wedo-@jwfw"
+   ],
+   "force": [0,0,"-7.2 N"],
+   "supports": false
+  },
+  {
+   "name": "Motor front left",
+   "faces": [
+    "pads flat [0,0,1] from [-81.87,-54,4] to [-62.13,-34,4] 0t7z-lbb2-61-bi81-4ojf-@jwfw"
+   ],
+   "force": [0,0,"-7.2 N"],
+   "supports": false
+  }
+ ]
+}
