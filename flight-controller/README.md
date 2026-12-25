@@ -4,6 +4,8 @@ The bird uses a ready-made board (GEPRC Taker F405 AIO) running [Betaflight](htt
 
 ## Wiring
 
+![Wiring diagram: battery, capacitor and four motors to the flight controller, seen from above with the tail toward you](wiring.png)
+
 The pad positions depend on your board. Check them against its own diagram.
 
 | From | To |
